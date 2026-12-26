@@ -8,50 +8,104 @@
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg bg-white border-bottom mb-4">
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top mb-4">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
         <img src="images/logo-sanov.png" alt="Logo Pinturas SANOV" height="42">
         <span class="marca-lema">LA WEB DE COLOR</span>
       </a>
-      <div class="navbar-nav flex-row gap-3">
-        <a class="nav-link" href="index.html">INICIO</a>
-        <a class="nav-link" href="registro.html">REGISTRO</a>
-        <a class="nav-link" href="contactos.html">CONTACTOS</a>
-        <a class="nav-link active fw-bold" href="multimedia.html">MULTIMEDIA</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuSanov">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="menuSanov">
+        <ul class="navbar-nav gap-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">INICIO</a></li>
+          <li class="nav-item"><a class="nav-link" href="registro.html">REGISTRO</a></li>
+          <li class="nav-item"><a class="nav-link" href="contactos.html">CONTACTOS</a></li>
+          <li class="nav-item"><a class="nav-link active fw-bold" href="multimedia.html">MULTIMEDIA</a></li>
+        </ul>
       </div>
     </div>
   </nav>
 
-  <main class="container">
-    <h1 class="h4 fw-bold text-uppercase mb-4">Multimedia: Proyectos</h1>
-    <div class="row g-4">
-      <div class="col-md-4">
-        <div class="caja-wireframe p-3 h-100">
-          <h2 class="h6 fw-bold">Proyecto: Núm. 01</h2>
-          <img src="images/preparacion-1.jpg" class="img-fluid rounded mb-2" alt="Preparación de carrocería">
-          <p class="small text-muted mb-0">Preparación y aplicación en taller.</p>
+  <main class="container my-4">
+    <div class="caja-wireframe p-4 shadow-sm">
+      <h1 class="h4 fw-bold text-center text-uppercase mb-4">Multimedia — Proyectos y Demostración</h1>
+
+      <div class="row g-4 align-items-start">
+        <!-- 1. Carrusel de fotos de proyectos -->
+        <div class="col-lg-4">
+          <h2 class="h6 fw-bold mb-2">Proyectos en taller (Pro Cars)</h2>
+          <div id="carruselProyectos" class="carousel slide rounded overflow-hidden border" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#carruselProyectos" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Proyecto 1"></button>
+              <button type="button" data-bs-target="#carruselProyectos" data-bs-slide-to="1" aria-label="Proyecto 2"></button>
+              <button type="button" data-bs-target="#carruselProyectos" data-bs-slide-to="2" aria-label="Proyecto 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img src="images/preparacion-1.jpg" class="d-block w-100" style="height: 260px; object-fit: cover;" alt="Proyecto 01 - Preparación de carrocería">
+                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded p-1">
+                  <small>Proyecto 01 — Preparación</small>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <img src="images/preparacion-2.jpg" class="d-block w-100" style="height: 260px; object-fit: cover;" alt="Proyecto 02 - Aplicación y acabado">
+                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded p-1">
+                  <small>Proyecto 02 — Proceso</small>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <img src="images/preparacion-3.jpg" class="d-block w-100" style="height: 260px; object-fit: cover;" alt="Proyecto 03 - Detalle final">
+                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded p-1">
+                  <small>Proyecto 03 — Acabado</small>
+                </div>
+              </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#carruselProyectos" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carruselProyectos" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Siguiente</span>
+            </button>
+          </div>
         </div>
-      </div>
-      <div class="col-md-4">
-        <div class="caja-wireframe p-3 h-100">
-          <h2 class="h6 fw-bold">Video demostración</h2>
-          <video class="w-100 rounded" controls>
-            <source src="multimedia/Presentacion.mp4" type="video/mp4">
-            Tu navegador no soporta video HTML5.
-          </video>
+
+        <!-- 2. Video demostración (en su lugar) -->
+        <div class="col-lg-4">
+          <h2 class="h6 fw-bold mb-2">Video demostración</h2>
+          <div class="border rounded p-2 bg-white">
+            <video class="w-100 rounded" controls preload="metadata" playsinline>
+              <source src="multimedia/Presentacion.mp4" type="video/mp4">
+              Tu navegador no soporta la reproducción de video HTML5.
+            </video>
+          </div>
+          <p class="small text-muted mt-2 mb-0">
+            Archivo: <code>multimedia/Presentacion.mp4</code>
+          </p>
         </div>
-      </div>
-      <div class="col-md-4">
-        <div class="caja-wireframe p-3 h-100">
-          <h2 class="h6 fw-bold">Audio de presentación</h2>
-          <audio class="w-100 mt-2" controls>
-            <source src="multimedia/presentacion.mp3" type="audio/mpeg">
-            Tu navegador no soporta audio HTML5.
-          </audio>
+
+        <!-- 3. Audio / clip complementario (en su lugar) -->
+        <div class="col-lg-4">
+          <h2 class="h6 fw-bold mb-2">Audio de presentación</h2>
+          <div class="border rounded p-3 bg-white">
+            <audio class="w-100" controls preload="metadata">
+              <source src="multimedia/Lijas-blue.mp4" type="video/mp4">
+              Tu navegador no soporta la reproducción de audio HTML5.
+            </audio>
+          </div>
+          <p class="small text-muted mt-2 mb-0">
+            Si subes un archivo <code>.mp3</code> (por ejemplo <code>presentacion.mp3</code>), cambia el <code>src</code> de <code>&lt;audio&gt;</code> a <code>multimedia/presentacion.mp3</code> y <code>type="audio/mpeg"</code>.
+          </p>
         </div>
       </div>
     </div>
   </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
